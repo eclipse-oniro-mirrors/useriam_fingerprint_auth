@@ -390,7 +390,7 @@ HWTEST_F(FingerprintAllInOneExecutorHdiUnitTest, FingerprintAllInOneExecutorHdi_
             .Times(Exactly(1))
             .WillOnce([&pair](const std::vector<uint64_t> &templateIdList) { return pair.first; });
         auto executorHdi = MakeShared<FingerprintAllInOneExecutorHdi>(executorProxy);
-        auto ret = executorHdi->Delete(std::vector<uint64_t>());
+        auto ret = executorHdi->Delete(std::vector<uint64_t>(), {});
         EXPECT_TRUE(ret == pair.second);
     }
 }
@@ -398,7 +398,7 @@ HWTEST_F(FingerprintAllInOneExecutorHdiUnitTest, FingerprintAllInOneExecutorHdi_
 HWTEST_F(FingerprintAllInOneExecutorHdiUnitTest, FingerprintAllInOneExecutorHdi_Delete_002, TestSize.Level1)
 {
     auto executorHdi = MakeShared<FingerprintAllInOneExecutorHdi>(nullptr);
-    auto ret = executorHdi->Delete(std::vector<uint64_t>());
+    auto ret = executorHdi->Delete(std::vector<uint64_t>(), {});
     EXPECT_TRUE(ret == IamResultCode::GENERAL_ERROR);
 }
 
