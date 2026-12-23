@@ -150,7 +150,8 @@ IamResultCode FingerprintAllInOneExecutorHdi::Identify(uint64_t scheduleId, cons
     return IamResultCode::SUCCESS;
 }
 
-IamResultCode FingerprintAllInOneExecutorHdi::Delete(const std::vector<uint64_t> &templateIdList)
+IamResultCode FingerprintAllInOneExecutorHdi::Delete(const std::vector<uint64_t> &templateIdList,
+    [[maybe_unused]] const std::vector<uint8_t> &extraInfo)
 {
     IF_FALSE_LOGE_AND_RETURN_VAL(executorProxy_ != nullptr, IamResultCode::GENERAL_ERROR);
     int32_t status = executorProxy_->Delete(templateIdList);

@@ -48,7 +48,8 @@ public:
         const std::shared_ptr<UserAuth::IExecuteCallback> &callbackObj) override;
     UserAuth::ResultCode Identify(uint64_t scheduleId, const UserAuth::IdentifyParam &param,
         const std::shared_ptr<UserAuth::IExecuteCallback> &callbackObj) override;
-    UserAuth::ResultCode Delete(const std::vector<uint64_t> &templateIdList) override;
+    UserAuth::ResultCode Delete(const std::vector<uint64_t> &templateIdList,
+        const std::vector<uint8_t> &extraInfo) override;
     UserAuth::ResultCode Cancel(uint64_t scheduleId) override;
     UserAuth::ResultCode SendCommand(UserAuth::PropertyMode commandId, const std::vector<uint8_t> &extraInfo,
         const std::shared_ptr<UserAuth::IExecuteCallback> &callbackObj) override;

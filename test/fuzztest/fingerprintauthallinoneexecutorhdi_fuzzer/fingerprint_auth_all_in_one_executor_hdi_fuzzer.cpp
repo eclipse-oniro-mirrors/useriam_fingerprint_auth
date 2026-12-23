@@ -322,7 +322,7 @@ void FuzzDelete(Parcel &parcel)
     IAM_LOGI("begin");
     std::vector<uint64_t> templateIdList;
     FillFuzzUint64Vector(parcel, templateIdList);
-    g_hdi->Delete(templateIdList);
+    g_hdi->Delete(templateIdList, {});
     IAM_LOGI("end");
 }
 
